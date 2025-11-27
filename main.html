@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Hub</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+        header { background-color: #333; color: white; text-align: center; padding: 1rem; }
+        .movie-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; padding: 1rem; }
+        .movie-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .movie-card img { width: 100%; height: 300px; object-fit: cover; }
+        .movie-card h3 { margin: 0.5rem; }
+        footer { text-align: center; padding: 1rem; background-color: #333; color: white; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to Movie Hub</h1>
+        <p>Your go-to place for movie reviews and trailers</p>
+    </header>
+    
+    <section class="movie-grid">
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg" alt="Inception Poster">
+            <h3>Inception</h3>
+            <p>A mind-bending thriller about dream invasion.</p>
+        </div>
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="The Dark Knight Poster">
+            <h3>The Dark Knight</h3>
+            <p>Batman faces the Joker in Gotham City.</p>
+        </div>
+        <!-- Add more movie cards with real posters from TMDB API -->
+    </section>
+    
+    <footer>
+        <p>&copy; 2023 Movie Hub. All rights reserved.</p>
+    </footer>
+
+    <!-- Optional: JavaScript to dynamically load posters from TMDB API -->
+    <script>
+        // Replace YOUR_API_KEY with your actual TMDB API key
+        const apiKey = 'YOUR_API_KEY';
+        const movies = ['Inception', 'The Dark Knight']; // Add more movie titles
+
+        movies.forEach((movie, index) => {
+            fetch(`https://api.themoviedb.org/3/search/movie?api_key=${apiKey}&query=${movie}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.results.length > 0) {
+                        const posterUrl = `https://image.tmdb.org/t/p/w500${data.results[0].poster_path}`;
+                        document.querySelectorAll('.movie-card img')[index].src = posterUrl;
+                    }
+                })
+                .catch(error => console.error('Error fetching poster:', error));
+        });
+    </script>
+</body>
+</html>
